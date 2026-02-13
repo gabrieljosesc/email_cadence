@@ -1,0 +1,18 @@
+{
+  "name": "email-cadence-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=packages/shared",
+    "dev": "npm run build && concurrently \"npm run dev:web\" \"npm run dev:api\" \"npm run dev:worker\"",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:worker": "npm run dev --workspace=apps/worker"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
